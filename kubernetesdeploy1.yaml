@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: healthcare-eta-deploy
+  labels:
+    app: healthcare-eta-app
+spec:
+  replicas: 2                                                                                         
+  selector:
+    matchLabels:
+      app: healthcare-eta-app
+  template:
+    metadata:
+      labels:
+        app: healthcare-eta-app
+    spec:
+      containers:
+      - name: healthcare-eta-container
+        image: whitehouse23/healthcare-eta-app
+        ports:
+        - containerPort: 8082  # Changed from 8082 to 8083
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: healthcare-eta-np-service
+  labels:
+    app: healthcare-eta-app
+spec:
+  selector:
+    app: healthcare-eta-app
+  type: NodePort
+  ports:
+  - nodePort: 32031  # Changed from 31030 to 32030
+    port: 8082       # Changed from 8082 to 8083
+    targetPort: 8082 # Changed from 8082 to 8083
