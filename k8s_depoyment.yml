@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: health-care
+  labels:
+    app: health-care
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: health-care
+  template:
+    metadata:
+      labels:
+        app: health-care
+    spec:
+      containers:
+      - name: health-care
+        image: mahithareddy/health-care:latest
+        ports:
+        - containerPort: 8082
+
